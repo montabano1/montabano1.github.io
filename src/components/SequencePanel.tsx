@@ -160,8 +160,17 @@ export function SequencePanel({ sequence, reducedMotion, preview, onNavigate, on
             {sequence.stats && <dl className="panel-stats" data-part="stats">
               {sequence.stats.map((stat) => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
             </dl>}
-            <ul className="tags" data-part="tags" aria-label="Related capabilities">
-              {sequence.tags.map((tag) => <li key={tag}>{tag}</li>)}
+            <ul className="tags" data-part="tags" aria-label={sequence.tagLinks ? 'Other ways to reach me' : 'Related capabilities'}>
+              {sequence.tags.map((tag) => {
+                const href = sequence.tagLinks?.[tag]
+                return (
+                  <li key={tag}>
+                    {href
+                      ? <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{tag} <Arrow /></a>
+                      : tag}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </div>

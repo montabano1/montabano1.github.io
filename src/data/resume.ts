@@ -22,6 +22,8 @@ export type Sequence = {
   intro: string
   detail: string
   tags: string[]
+  /** Tags that should render as links, keyed by the tag's text. */
+  tagLinks?: Record<string, string>
   action?: {
     label: string
     href: string
@@ -98,8 +100,8 @@ export const sequences: Sequence[] = [
       'Pairs of industrial cameras on platform-tennis courts at eight clubs, each running a recorder I wrote in C that lives on the camera itself. Behind them: dual-view sync and calibration, ball tracking, pose, court segmentation, shot classification, and 3D flight solving. Members scan a QR code, play, and the match is recorded, analyzed, and ready before they leave the club.',
     tags: ['Computer vision', 'Edge deployment', 'Operations'],
     stats: [
-      { value: '8', label: 'Clubs' },
-      { value: '900+', label: 'Match videos' },
+      { value: '12', label: 'Courts' },
+      { value: '1,000+', label: 'Match videos' },
       { value: '2', label: 'Cameras per court' },
     ],
     action: {
@@ -275,6 +277,11 @@ export const sequences: Sequence[] = [
     detail:
       'The contact form lands straight in my inbox, and I reply personally. Prefer your own email? Write to montabano1@gmail.com.',
     tags: ['Email', 'LinkedIn', 'GitHub'],
+    tagLinks: {
+      Email: 'mailto:montabano1@gmail.com',
+      LinkedIn: 'https://www.linkedin.com/in/michael-montalbano-47832114/',
+      GitHub: 'https://github.com/montabano1',
+    },
     action: {
       label: 'Send a signal',
       href: '#contact',

@@ -53,6 +53,10 @@ body { --sheet: min(680px, 54vw); }
 .panel-stats dd { margin: 0; font-size: clamp(23px, 4vw, 36px); letter-spacing: -.06em; }
 .tags { margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
 .tags li { padding: 7px 12px; border-radius: 20px; border: 1px solid var(--hairline); color: var(--muted); font-size: 13px; }
+.tags li:has(a) { padding: 0; color: var(--ink); transition: background .2s, border-color .2s, transform .2s; }
+.tags li:has(a):hover { background: #222; border-color: #888; transform: translateY(-2px); }
+.tags a { display: flex; align-items: center; gap: 5px; padding: 7px 10px 7px 12px; border-radius: inherit; }
+.tags a .arrow { width: 13px; height: 13px; }
 @media (max-width: 500px) {
   .panel-header { padding-inline: 14px; gap: 8px; }
   .panel-pager { gap: 8px; font-size: 12px; }

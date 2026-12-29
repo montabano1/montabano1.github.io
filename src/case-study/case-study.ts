@@ -25,7 +25,7 @@ function countUp(node: HTMLElement) {
   const start = performance.now()
   const tick = (now: number) => {
     const t = Math.max(0, Math.min((now - start) / 1000, 1))
-    node.textContent = Math.round(target * (1 - Math.pow(1 - t, 4))) + suffix
+    node.textContent = Math.round(target * (1 - Math.pow(1 - t, 4))).toLocaleString('en-US') + suffix
     if (t < 1) requestAnimationFrame(tick)
   }
   requestAnimationFrame(tick)
