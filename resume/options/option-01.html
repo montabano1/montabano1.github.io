@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Michael Montalbano — Résumé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      @page { size: Letter; margin: 0; }
+      * { box-sizing: border-box; }
+
+      :root {
+        --ink: #1b1a17;
+        --body: #3a3833;
+        --muted: #85807a;
+        --accent: #8a3b24;
+        --rule: #d9d4cc;
+      }
+
+      body {
+        margin: 0;
+        color: var(--body);
+        font: 400 8.6pt/1.42 'Source Sans 3', sans-serif;
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      p { margin: 0; }
+
+      .page {
+        width: 8.5in;
+        min-height: 11in;
+        padding: 0.42in 0.6in 0.3in;
+      }
+
+      /* Masthead */
+      header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .photo {
+        width: 0.72in;
+        height: 0.72in;
+        border-radius: 50%;
+        object-fit: cover;
+        flex: none;
+      }
+      h1 {
+        margin: 0;
+        color: var(--ink);
+        font: 500 29pt/0.95 'Newsreader', serif;
+        letter-spacing: -0.02em;
+      }
+      .role {
+        margin-top: 5px;
+        color: var(--accent);
+        font: italic 400 12pt/1.2 'Newsreader', serif;
+      }
+      .contact {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+        padding: 5px 0;
+        border-top: 1.5px solid var(--ink);
+        border-bottom: 0.5px solid var(--ink);
+        color: var(--body);
+        font-size: 8.4pt;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+      .contact a { color: var(--ink); }
+
+      /* Sections: small-caps serif label in a left gutter */
+      section {
+        display: grid;
+        grid-template-columns: 0.9in 1fr;
+        gap: 0 14px;
+        padding-top: 10px;
+        margin-top: 10px;
+        border-top: 0.5px solid var(--rule);
+      }
+      section:first-of-type { border-top: 0; margin-top: 4px; }
+      h2 {
+        margin: 0;
+        color: var(--accent);
+        font: 500 12pt/1.15 'Newsreader', serif;
+        letter-spacing: 0.01em;
+      }
+
+      .entry { margin-bottom: 8px; break-inside: avoid; }
+      .entry:last-child { margin-bottom: 0; }
+      .head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      h3 {
+        margin: 0;
+        color: var(--ink);
+        font: 600 10.4pt/1.2 'Source Sans 3', sans-serif;
+        letter-spacing: -0.005em;
+      }
+      .org {
+        color: var(--ink);
+        font: italic 400 10.6pt/1.2 'Newsreader', serif;
+      }
+      .org .place {
+        color: var(--muted);
+        font-style: normal;
+        font-family: 'Source Sans 3', sans-serif;
+        font-size: 8.4pt;
+      }
+      .when {
+        flex: none;
+        color: var(--muted);
+        font-size: 8.3pt;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+      }
+
+      ul { margin: 2px 0 0; padding-left: 11px; }
+      li { margin: 1px 0; }
+      li::marker { content: '–  '; color: var(--muted); }
+
+      /* Projects */
+      .project h3 {
+        font: 600 12pt/1.15 'Newsreader', serif;
+        letter-spacing: -0.005em;
+      }
+      .project h3 small {
+        margin-left: 4px;
+        color: var(--muted);
+        font: italic 400 9pt 'Newsreader', serif;
+      }
+      .links { font-size: 8.3pt; color: var(--muted); white-space: nowrap; }
+      .links a {
+        color: var(--accent);
+        font-weight: 600;
+        border-bottom: 0.5px solid currentColor;
+      }
+      .links a + a { margin-left: 9px; }
+      .lede {
+        margin-top: 1px;
+        color: var(--ink);
+        font: italic 400 9.6pt/1.28 'Newsreader', serif;
+      }
+      .inline-link { color: var(--accent); border-bottom: 0.5px solid currentColor; }
+
+      /* Skills & education */
+      .kv { display: grid; grid-template-columns: 0.72in 1fr; gap: 3px 10px; }
+      .kv dt {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .kv dd { margin: 0; }
+      .dot { color: var(--muted); padding: 0 1px; }
+
+      .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .edu h3 { font-size: 10pt; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <img class="photo" src="../photo.jpg" alt="" />
+        <div>
+          <h1>Michael Montalbano</h1>
+          <p class="role">Principal Engineer · AI &amp; Computer Vision Products</p>
+        </div>
+      </header>
+      <div class="contact">
+        <span>+1-914-589-4003</span>
+        <a href="mailto:montabano1@gmail.com">montabano1@gmail.com</a>
+        <a href="https://www.michaelmontalbano.com">michaelmontalbano.com</a>
+        <span>New York, NY</span>
+      </div>
+
+      <section>
+        <h2>Experience</h2>
+        <div>
+          <div class="entry">
+            <div class="head"><h3>Principal Engineer</h3><span class="when">Apr 2025 – Present</span></div>
+            <p class="org">Capital One</p>
+            <ul>
+              <li>Account Opening iOS Engineering Team Lead.</li>
+              <li>&ldquo;Top Dog&rdquo; winner for AI Championing and Collaboration &mdash; an award for influence across all engineering teams.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <div class="head"><h3>E5 Software Engineer, Full Stack</h3><span class="when">Mar 2020 – Dec 2024</span></div>
+            <p class="org">Meta <span class="place">· Remote</span></p>
+            <ul>
+              <li>Built and shipped Orion Glasses &mdash; the first AR glasses prototype on the market &mdash; using C++, Kotlin, and React Native.</li>
+              <li>Integrated wearable devices (Ray-Ban Meta, smart glasses, smartwatch) with Meta&rsquo;s iOS family of apps for peer-to-peer video calling using React, Obj&#8209;C, and C++.</li>
+              <li>Led the Instagram iOS smartwatch team.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <div class="head"><h3>Senior iOS Developer / Project Manager</h3><span class="when">2019 – 2020</span></div>
+            <p class="org">EarthCam, Inc. <span class="place">· Saddle River, NJ</span></p>
+            <ul>
+              <li>Oversaw iOS development of four live-production apps in Swift and Obj&#8209;C.</li>
+              <li>Decreased crash frequency from 4.8% to 0.7% of all users.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <div class="head"><h3>Math Professor</h3><span class="when">2011 – 2018</span></div>
+            <p class="org">University of Bridgeport <span class="place">· Bridgeport, CT</span></p>
+            <ul>
+              <li>Developed a new placement exam with an algorithm that cut initial math-class dropouts by 17%.</li>
+              <li>Taught Differential Equations and Multivariable Calculus.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <div>
+          <div class="entry project">
+            <div class="head">
+              <h3>PaddleScreens</h3>
+              <span class="links"><a href="https://www.paddlescreens.com/demo">Live demo</a><a href="https://www.michaelmontalbano.com/paddlescreens/">Case study</a></span>
+            </div>
+            <p class="lede">Computer vision match analytics for platform tennis &mdash; running at 8 clubs with 900+ match videos.</p>
+            <ul>
+              <li>Trained and fine-tuned models for ball tracking, player pose, and court segmentation, with 3D flight solving for line calls.</li>
+              <li>Industrial cameras activated by scanning a QR code on court; I wrote the recorder that runs on each camera to record, upload, and stream.</li>
+              <li>Super easy UI to see match statistics, replays, and close line calls.</li>
+            </ul>
+          </div>
+          <div class="entry project">
+            <div class="head">
+              <h3>Beleeg</h3>
+              <span class="links"><a href="https://beleeg.com">Live</a><a href="https://www.michaelmontalbano.com/beleeg/">Case study</a></span>
+            </div>
+            <p class="lede">League software for amateur sports, with lebrAIn &mdash; an AI copilot that runs the league from a single sentence.</p>
+            <ul>
+              <li>43 actions &mdash; rain-outs, division emails, score disputes, dues &mdash; each one tap to confirm.</li>
+              <li>Its MCP server lets Claude and Meta Muse run leagues; among the first apps submitted to Muse.</li>
+              <li>Web and mobile, shipped solo in four months.</li>
+            </ul>
+          </div>
+          <div class="entry project">
+            <div class="head">
+              <h3>RecruitPlan <small>co-built</small></h3>
+              <span class="links"><a href="https://www.recruitplan.com">Live</a></span>
+            </div>
+            <p class="lede">College lacrosse recruiting on real commitment data &mdash; used by Laxachusetts, one of the top girls&rsquo; programs in the country.</p>
+            <ul>
+              <li>Built the placement model, trained on ~34,000 real commitments, that places athletes across 12 tiers from top D1 to NAIA.</li>
+              <li>Daily data pipelines for 588 college programs and 62,000 roster players.</li>
+            </ul>
+          </div>
+          <div class="entry project">
+            <div class="head">
+              <h3>Tutorius Math</h3>
+              <span class="links"><a href="https://apps.apple.com/us/app/tutorius-math/id1544620273">App</a><a href="https://tutoriusmath.com/">Website</a></span>
+            </div>
+            <p class="lede">A full stack iOS app providing premium tutoring to underprivileged students &mdash; 10,000+ downloads in its first year.</p>
+            <ul>
+              <li>Invented a Swift algorithm for inline LaTeX equations, answering an <a class="inline-link" href="https://stackoverflow.com/questions/53978178/swift-display-latex-math-expressions-inline/">unanswered Stack Overflow question</a>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <dl class="kv" style="margin:0">
+          <dt>Technical</dt>
+          <dd>AI&nbsp;Agents&nbsp;<span class="dot">·</span> Claude&nbsp;<span class="dot">·</span> MCP&nbsp;<span class="dot">·</span> Computer&nbsp;Vision&nbsp;<span class="dot">·</span> ML&nbsp;<span class="dot">·</span> Python&nbsp;<span class="dot">·</span> TypeScript&nbsp;<span class="dot">·</span> React&nbsp;<span class="dot">·</span> Next.js&nbsp;<span class="dot">·</span> React&nbsp;Native&nbsp;<span class="dot">·</span> Swift&nbsp;<span class="dot">·</span> SwiftUI&nbsp;<span class="dot">·</span> C++&nbsp;<span class="dot">·</span> C&nbsp;<span class="dot">·</span> Kotlin&nbsp;<span class="dot">·</span> Obj&#8209;C&nbsp;<span class="dot">·</span> Node&nbsp;<span class="dot">·</span> PostgreSQL&nbsp;<span class="dot">·</span> Supabase&nbsp;<span class="dot">·</span> Firebase&nbsp;<span class="dot">·</span> AWS&nbsp;<span class="dot">·</span> GCP&nbsp;<span class="dot">·</span> Stripe</dd>
+          <dt>Personal</dt>
+          <dd>Problem&nbsp;Solver&nbsp;<span class="dot">·</span> Fast&nbsp;Learner&nbsp;<span class="dot">·</span> Embrace&nbsp;Challenges&nbsp;<span class="dot">·</span> Team&nbsp;Player&nbsp;<span class="dot">·</span> Creative&nbsp;Spirit&nbsp;<span class="dot">·</span> Curious&nbsp;Leader</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="edu">
+          <div>
+            <div class="head"><h3>Bachelors in Mathematics</h3><span class="when">2004 – 2008</span></div>
+            <p class="org">Carnegie Mellon University</p>
+          </div>
+          <div>
+            <div class="head"><h3>Masters in Math Education</h3><span class="when">2009 – 2010</span></div>
+            <p class="org">Columbia University</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

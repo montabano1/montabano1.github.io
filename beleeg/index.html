@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#020709" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" href="/node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2" type="font/woff2" crossorigin />
     <title>Beleeg — an AI that runs your league · Michael Montalbano</title>
     <meta
       name="description"
@@ -40,26 +42,26 @@
       }
 
       .gate svg { width: 100%; height: 100%; overflow: visible; }
-      .gate .chip rect { fill: rgba(255, 177, 92, 0.07); stroke: rgba(255, 177, 92, 0.45); }
+      .gate .chip rect { fill: rgba(255, 112, 62, 0.07); stroke: rgba(255, 112, 62, 0.45); }
       .gate .chip text,
-      .gate .box text { fill: var(--ink); font: 600 11.5px 'Manrope', sans-serif; text-anchor: middle; }
+      .gate .box text { fill: var(--ink); font: 600 11.5px 'Onest', sans-serif; text-anchor: middle; }
       .gate .box rect { fill: rgba(15, 19, 30, 0.9); stroke: var(--hairline); }
       .gate .box small,
-      .gate .sub { fill: var(--dim); font: 600 9.5px 'Manrope', sans-serif; letter-spacing: 0.04em; text-anchor: middle; }
-      .gate .wire { fill: none; stroke: rgba(255, 177, 92, 0.22); stroke-width: 1.4; }
+      .gate .sub { fill: var(--dim); font: 600 9.5px 'Onest', sans-serif; letter-spacing: 0.04em; text-anchor: middle; }
+      .gate .wire { fill: none; stroke: rgba(255, 112, 62, 0.22); stroke-width: 1.4; }
       .gate .role-bar { stroke: rgba(162, 174, 185, 0.5); stroke-width: 3; stroke-linecap: round; }
       .gate .preview line { stroke: rgba(245, 241, 232, 0.25); stroke-width: 3; stroke-linecap: round; transition: stroke 300ms ease; }
-      .gate .preview.is-live line { stroke: rgba(255, 177, 92, 0.75); }
-      .gate .yes rect { fill: rgba(255, 177, 92, 0.1); stroke: var(--accent); transition: fill 250ms ease, stroke 250ms ease; }
-      .gate .yes text { fill: var(--accent); font: 700 12px 'Manrope', sans-serif; text-anchor: middle; transition: fill 250ms ease; }
+      .gate .preview.is-live line { stroke: rgba(255, 112, 62, 0.75); }
+      .gate .yes rect { fill: rgba(255, 112, 62, 0.1); stroke: var(--accent); transition: fill 250ms ease, stroke 250ms ease; }
+      .gate .yes text { fill: var(--accent); font: 700 12px 'Onest', sans-serif; text-anchor: middle; transition: fill 250ms ease; }
       .gate .yes.is-pressed rect { fill: #a7d957; stroke: #a7d957; }
       .gate .yes.is-pressed text { fill: #10170a; }
       .gate .db path { fill: rgba(98, 230, 210, 0.08); stroke: rgba(98, 230, 210, 0.6); stroke-width: 1.4; transition: fill 300ms ease; }
       .gate .db.is-writing path { fill: rgba(98, 230, 210, 0.28); }
-      .gate .db text { fill: #b9efe6; font: 600 11.5px 'Manrope', sans-serif; text-anchor: middle; }
+      .gate .db text { fill: #b9efe6; font: 600 11.5px 'Onest', sans-serif; text-anchor: middle; }
       .gate .packet { fill: #fff3c4; filter: drop-shadow(0 0 6px var(--accent)); }
       .gate .packet.is-refused { fill: #ff6474; filter: drop-shadow(0 0 6px #ff6474); }
-      .gate .refusal { fill: #ff8a95; font: 700 10px 'Manrope', sans-serif; }
+      .gate .refusal { fill: #ff8a95; font: 700 10px 'Onest', sans-serif; }
 
       .shot {
         margin: 30px 0 0;
@@ -94,7 +96,8 @@
         background: #080b12;
         color: #c9d2cf;
         font: 12.5px/1.8 ui-monospace, 'SF Mono', Menlo, monospace;
-        white-space: pre;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
       }
 
       .protocol b { color: var(--accent); font-weight: 600; }
@@ -103,15 +106,15 @@
     </style>
   </head>
   <body>
-    <div class="top-bar">
+    <header class="top-bar">
       <span class="progress" aria-hidden="true"></span>
       <div class="wrap">
-        <a href="/#work-beleeg">← Michael Montalbano</a>
+        <a class="back" href="/#work"><img width="46" height="30" src="/mark.svg" alt="Michael Montalbano" /> <span>← Portfolio</span></a>
         <a class="demo-link" href="https://beleeg.com" target="_blank" rel="noreferrer">
           Visit beleeg.com ↗
         </a>
       </div>
-    </div>
+    </header>
 
     <main class="wrap">
       <header class="hero">
@@ -171,7 +174,7 @@
         rain-out note, and lined it up to send.
       </p>
 
-      <section>
+      <section data-section="problem">
         <div class="section-head"><span>01</span></div>
         <h2>The problem</h2>
         <p class="prose">
@@ -182,6 +185,12 @@
           they <strong>just say what they want</strong>, and lebrAIn does the rest.
         </p>
         <div class="stat-band">
+          <div class="stat"><b data-count="300" data-suffix="+">300+</b><span>leagues on Beleeg</span></div>
+          <div class="stat"><b data-count="45" data-suffix="k">45k</b><span>players</span></div>
+          <div class="stat"><b data-count="250" data-suffix="k">250k</b><span>lebrAIn requests handled</span></div>
+          <div class="stat"><b data-count="30" data-suffix="k">30k</b><span>organizer hours saved</span></div>
+        </div>
+        <div class="stat-band">
           <div class="stat"><b data-count="43">43</b><span>actions lebrAIn can take</span></div>
           <div class="stat"><b data-count="21">21</b><span>live questions it answers</span></div>
           <div class="stat"><b data-count="33">33</b><span>sport templates</span></div>
@@ -189,7 +198,7 @@
         </div>
       </section>
 
-      <section>
+      <section data-section="product">
         <div class="section-head"><span>02</span></div>
         <h2>The product</h2>
         <p class="prose">
@@ -220,7 +229,7 @@
           </div>
           <div class="model-card">
             <h3>Moving a real league in</h3>
-            <p>An idempotent import took a live league from its old Firestore app into Beleeg&rsquo;s Postgres &mdash; deterministic IDs, so it can be re-run safely.</p>
+            <p>A live league moved off its old app into Beleeg with no downtime and no lost games &mdash; and the import can be re-run safely if anything changes.</p>
           </div>
         </div>
         <div class="shot">
@@ -279,7 +288,7 @@
             </div>
             <p class="caption">Recipients resolved, message written, one tap to send.</p>
           </div>
-          <div class="protocol" role="img" aria-label="An illustrative rain-out: an outside assistant prepares postponing every match on one day, shows the person a preview, and confirms only after they agree"><i># a rain-out, as an outside assistant sees it over MCP</i>
+          <div class="protocol" role="region" aria-label="An illustrative rain-out: an outside assistant prepares postponing every match on one day, shows the person a preview, and confirms only after they agree"><i># a rain-out, as an outside assistant sees it over MCP</i>
 <i># (illustrative values)</i>
 <b>beleeg_prepare_postpone_matches</b>(league, date)
 <i>→</i> Ready to confirm — <em>nothing has changed yet.</em>
@@ -293,7 +302,7 @@
         </div>
       </section>
 
-      <section>
+      <section data-section="requests">
         <div class="section-head"><span>04</span></div>
         <h2>What you can ask it</h2>
         <p class="prose">
@@ -328,7 +337,7 @@
         </div>
       </section>
 
-      <section>
+      <section data-section="integrations">
         <div class="section-head"><span>05</span></div>
         <h2>Run your league from Meta Muse, Claude, or Cursor</h2>
         <p class="prose">
@@ -356,27 +365,25 @@
           <a class="cta ghost" href="https://beleeg.com/muse" target="_blank" rel="noreferrer">Beleeg for Meta Muse ↗</a>
         </div>
       </section>
-      <section>
+      <section data-section="multi_tenancy">
         <div class="section-head"><span>06</span></div>
         <h2>Multi-tenant by default</h2>
         <p class="prose">
           Organizations own leagues, leagues own seasons, and permissions inherit down that tree.
-          The database is <strong>default-deny</strong>: application data is reached through
-          security-definer functions that check the caller, and audit scripts read the live
-          schema to prove every one of those functions authenticates and every write stays inside
-          its tenant. The schema is 136 migrations deep; the backend is Supabase Postgres plus
-          47 Deno edge functions.
+          The database is <strong>default-deny</strong>: every read and write is enforced in the
+          database itself, so one league can never see another&rsquo;s data &mdash; and every path
+          is continuously checked to prove it.
         </p>
       </section>
 
-      <section>
+      <section data-section="process">
         <div class="section-head"><span>07</span></div>
         <h2>How it was built</h2>
         <p class="prose">
-          Solo, in four months &mdash; 832 commits from the first scaffold to a live product with
-          payments, web and mobile apps, an AI copilot, and an MCP server. The same way as
-          everything else here: fleets of coding agents doing research, implementation, and review
-          in parallel, so one engineer ships like a team.
+          Solo, in four months: a live product with payments, web and mobile apps, an AI copilot,
+          and an MCP server. The same way as everything else here &mdash; fleets of coding agents
+          doing research, implementation, and review in parallel, so one engineer ships like a
+          team.
         </p>
       </section>
 
@@ -394,8 +401,9 @@
 
     <footer>
       <div class="wrap">
-        <a href="/#work-beleeg">← Back to the portfolio</a>
+        <a href="/#work">← Back to the portfolio</a>
         <nav>
+          <a href="/paddlescreens/">PaddleScreens ↗</a>
           <a href="mailto:montabano1@gmail.com">Email</a>
           <a href="https://github.com/montabano1" target="_blank" rel="noreferrer">GitHub</a>
           <a
@@ -409,7 +417,7 @@
     </footer>
 
     <script type="module">
-      import { el, initCaseStudy, reduced } from '/src/case-study/case-study.ts'
+      import { el, initCaseStudy, reduced, playDiagram } from '/src/case-study/case-study.ts'
 
       initCaseStudy()
 
@@ -466,7 +474,6 @@
         let last = performance.now()
         let spawnClock = 0
         let pressClock = 0
-        let running = true
         const frame = (now) => {
           const dt = Math.min((now - last) / 1000, 0.05)
           last = now
@@ -511,14 +518,8 @@
               }
             }
           }
-          if (running) requestAnimationFrame(frame)
         }
-        new IntersectionObserver(([entry]) => {
-          const was = running
-          running = entry.isIntersecting
-          if (running && !was) { last = performance.now(); requestAnimationFrame(frame) }
-        }).observe(document.querySelector('.gate'))
-        requestAnimationFrame(frame)
+        playDiagram(document.querySelector('.gate'), frame)
       }
     </script>
   </body>

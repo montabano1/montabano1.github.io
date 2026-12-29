@@ -7,7 +7,7 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:5173',
     trace: 'retain-on-failure',
-    reducedMotion: 'reduce',
+    contextOptions: { reducedMotion: 'reduce' },
   },
   webServer: {
     command: 'npm run dev -- --host 127.0.0.1',
@@ -32,7 +32,7 @@ export default defineConfig({
       testMatch: /helix\.spec/,
       use: {
         ...devices['Desktop Chrome'],
-        reducedMotion: 'no-preference',
+        contextOptions: { reducedMotion: 'no-preference' },
         launchOptions: { args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] },
       },
     },

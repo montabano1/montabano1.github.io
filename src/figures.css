@@ -1,0 +1,194 @@
+/* ------------------------------------------------------------------ */
+/* Panel figures — one small living diagram per sequence               */
+/* ------------------------------------------------------------------ */
+
+.panel-figure {
+  position: relative;
+  margin: 18px 0 0;
+  padding: 6px 4px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--sequence-color) 16%, transparent);
+  border-radius: 18px;
+  color: var(--sequence-color);
+  background:
+    radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--sequence-color) 14%, transparent), transparent 70%),
+    rgba(6, 9, 15, 0.45);
+  animation: figure-arrive 450ms 80ms var(--ease-out) both;
+}
+
+.panel-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 132px;
+  overflow: visible;
+}
+
+@keyframes figure-arrive {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.fig-caption {
+  fill: #8d9a96;
+  font-family: 'Onest', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.fig-serif {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  fill: currentColor;
+}
+
+.fig-axis,
+.fig-tick {
+  stroke: rgba(255, 247, 226, 0.18);
+  stroke-width: 1;
+}
+
+/* timeline */
+.fig-role rect { fill: color-mix(in srgb, currentColor 22%, transparent); }
+.fig-role text { transition: fill .45s, transform .6s var(--ease-out); font-size: 11px; }
+.fig-role.is-active text { fill: var(--ink); transform: translateY(-4px); }
+.fig-highlight { fill: currentColor; filter: drop-shadow(0 0 8px color-mix(in srgb, currentColor 60%, transparent)); transition: x .72s var(--ease-out), width .72s var(--ease-out); }
+@keyframes bar-grow { from { transform: scaleX(0); } }
+.fig-now { fill: currentColor; animation: now-pulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes now-pulse { 50% { transform: scale(1.8); opacity: 0.4; } }
+
+/* splats */
+.fig-splat { fill: currentColor; animation: splat-breathe 3.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes splat-breathe { to { opacity: 0.2; } }
+.fig-backdrop { fill: #0a0e16; }
+.fig-quantized { fill: currentColor; }
+.fig-scan-clip { animation: scan-clip 4.2s ease-in-out infinite alternate; }
+@keyframes scan-clip { from { transform: translateX(520px); } to { transform: translateX(0); } }
+.fig-scanline { stroke: var(--ink); stroke-width: 1.5; filter: drop-shadow(0 0 6px currentColor); animation: scan-line 4.2s ease-in-out infinite alternate; }
+@keyframes scan-line { from { transform: translateX(520px); } to { transform: translateX(0); } }
+
+/* ticker */
+.fig-band { fill: color-mix(in srgb, #a7d957 7%, transparent); stroke: color-mix(in srgb, #a7d957 30%, transparent); stroke-dasharray: 3 4; }
+.fig-price { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(0 0 6px color-mix(in srgb, currentColor 60%, transparent)); }
+.fig-order { fill: #0a0e16; stroke: #a7d957; stroke-width: 2; }
+.fig-reject { fill: none; stroke: #ff6474; stroke-width: 2.2; stroke-linecap: round; }
+
+/* agents */
+.fig-lane { fill: none; stroke: color-mix(in srgb, currentColor 22%, transparent); stroke-width: 1.2; }
+.fig-packet { fill: currentColor; offset-rotate: 0deg; animation: packet-run 3.9s linear infinite; filter: drop-shadow(0 0 4px currentColor); }
+@keyframes packet-run { from { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+.fig-gate { fill: color-mix(in srgb, currentColor 14%, #0a0e16); stroke: currentColor; stroke-width: 1.3; animation: gate-glow 1.3s ease-in-out infinite; }
+@keyframes gate-glow { 50% { filter: drop-shadow(0 0 8px currentColor); } }
+.fig-ship { fill: none; stroke: var(--ink); stroke-opacity: 0.35; stroke-width: 1.2; stroke-dasharray: 4 5; }
+.fig-shipped { fill: var(--ink); animation: packet-run 1.3s linear infinite; }
+
+/* layers */
+.fig-layer path { fill: color-mix(in srgb, currentColor 12%, rgba(10, 14, 22, 0.9)); stroke: currentColor; stroke-width: 1.2; }
+.fig-layer { animation: layer-float 3s ease-in-out infinite alternate; }
+@keyframes layer-float { to { transform: translateY(-5px); } }
+
+/* calculus */
+.fig-curve { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s 0.2s var(--ease-out) forwards; }
+.fig-tangent { stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; opacity: 0.75; }
+.fig-dot { fill: var(--ink); filter: drop-shadow(0 0 6px currentColor); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* equation */
+.fig-equation { fill: var(--ink); font-family: Georgia, serif; font-size: 34px; font-style: italic; letter-spacing: -0.01em; }
+.fig-cursor { fill: currentColor; animation: caret 0.9s steps(2) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.fig-underline { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.2s 1s var(--ease-out) forwards; }
+
+/* network */
+.fig-link { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.6; animation: link-cycle 4.5s var(--ease-out) infinite; }
+@keyframes link-cycle { 40%, 70% { stroke-dashoffset: 0; opacity: 0.9; } 100% { stroke-dashoffset: -1; opacity: 0.2; } }
+.fig-hub { fill: currentColor; filter: drop-shadow(0 0 10px currentColor); }
+.fig-node { fill: #0a0e16; stroke: currentColor; stroke-width: 1.6; animation: node-light 4.5s ease infinite; }
+@keyframes node-light { 35%, 70% { fill: currentColor; } }
+
+/* document */
+.fig-page { fill: rgba(245, 241, 232, 0.05); stroke: currentColor; stroke-width: 1.3; }
+.fig-writeline { fill: none; stroke: color-mix(in srgb, currentColor 70%, var(--ink)); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 700ms var(--ease-out) forwards; }
+.fig-orbit { fill: currentColor; filter: drop-shadow(0 0 6px currentColor); animation: orbit 5s linear infinite; }
+@keyframes orbit { to { offset-distance: 100%; } }
+
+/* strands */
+.fig-strand { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s 0.2s var(--ease-out) forwards; }
+.fig-strand.is-second { stroke: var(--ink); stroke-opacity: 0.7; animation-delay: 1.1s; }
+
+/* signal */
+.fig-wave { fill: none; stroke: currentColor; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: wave-out 2.8s ease-out infinite; opacity: 0; }
+@keyframes wave-out { from { transform: scale(0.2); opacity: 0.9; } to { transform: scale(1.1); opacity: 0; } }
+.fig-envelope { fill: #0a0e16; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+
+@media (max-width: 640px) {
+  .panel-figure { margin-top: 16px; border-radius: 14px; }
+}
+
+/* bracket (Beleeg) */
+.fig-chat { fill: rgba(245, 241, 232, 0.06); stroke: rgba(245, 241, 232, 0.16); }
+.fig-chat-text { fill: var(--ink); font-family: 'Onest', sans-serif; font-size: 11px; font-weight: 500; }
+.fig-confirm rect { fill: transparent; stroke: rgba(245, 241, 232, 0.12); stroke-dasharray: 3 3; transition: fill 300ms ease, stroke 300ms ease; }
+.fig-confirm text { fill: #6f7c78; font-family: 'Onest', sans-serif; font-size: 10px; font-weight: 600; transition: fill 300ms ease; }
+.fig-confirm.is-asking rect { fill: currentColor; fill-opacity: 0; stroke: currentColor; stroke-dasharray: none; animation: confirm-pulse 1s ease-in-out infinite; }
+.fig-confirm.is-asking text { fill: currentColor; }
+.fig-confirm.is-confirmed rect { fill: #a7d957; fill-opacity: 0.18; stroke: #a7d957; animation: none; }
+.fig-confirm.is-confirmed text { fill: #a7d957; }
+@keyframes confirm-pulse { 50% { fill-opacity: 0.14; } }
+.fig-seed rect { fill: #0a0e16; stroke: color-mix(in srgb, currentColor 30%, transparent); transition: stroke 300ms ease, fill 300ms ease; }
+.fig-seed text { fill: #6f7c78; font-family: 'Onest', sans-serif; font-size: 8px; font-weight: 700; }
+.fig-seed.is-in rect { fill: color-mix(in srgb, currentColor 22%, #0a0e16); stroke: currentColor; }
+.fig-seed.is-in text { fill: var(--ink); }
+.fig-bracket { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 500ms var(--ease-out); }
+.fig-bracket.is-drawn { stroke-dashoffset: 0; }
+
+/* tiers (RecruitPlan) */
+.fig-band-tier { fill: currentColor; fill-opacity: 0.08; stroke: currentColor; stroke-opacity: 0.35; stroke-dasharray: 3 3; animation: fade-in-fig 600ms 1.7s both; }
+.fig-band-label { fill: currentColor; animation: fade-in-fig 600ms 1.9s both; }
+.fig-tier { fill: rgba(245, 241, 232, 0.2); transform-box: fill-box; transform-origin: bottom; animation: tier-grow 700ms var(--ease-out) both; }
+.fig-tier.is-band { fill: currentColor; fill-opacity: 0.75; }
+.fig-tier.is-median { fill-opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+.fig-median-label { fill: currentColor; animation: fade-in-fig 600ms 2s both; }
+@keyframes tier-grow { from { transform: scaleY(0); } }
+@keyframes fade-in-fig { from { opacity: 0; } }
+
+/* route (In the field) */
+.fig-route { fill: none; stroke: rgba(245, 241, 232, 0.14); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.fig-route-trace { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: route-trace 3.6s 0.8s ease-in-out infinite; }
+@keyframes route-trace { 0% { stroke-dashoffset: 1; } 70%, 100% { stroke-dashoffset: 0; } }
+.fig-stop path { fill: #0a0e16; stroke: currentColor; stroke-width: 1.5; }
+.fig-stop circle { fill: currentColor; }
+.fig-stop { animation: stop-arrive 3.6s ease-in-out infinite; }
+@keyframes stop-arrive { 0%, 8% { opacity: 0.35; } 18%, 100% { opacity: 1; } }
+.fig-traveler { fill: var(--ink); filter: drop-shadow(0 0 6px currentColor); offset-rotate: 0deg; animation: route-travel 3.6s 0.8s ease-in-out infinite; }
+@keyframes route-travel { 0% { offset-distance: 0%; opacity: 1; } 70% { offset-distance: 100%; opacity: 1; } 85%, 100% { offset-distance: 100%; opacity: 0; } }
+
+
+/* Keep the match frame clear. All replay controls sit outside the footage. */
+.match-replay {
+  margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--hairline);
+  background: #080809; font: 12px var(--mono);
+}
+.match-replay video { display: block; width: 100%; height: auto; cursor: pointer; }
+.replay-controls { display: flex; gap: clamp(6px, 1vw, 14px); align-items: center; color: #d2d2d5; }
+.replay-controls button { height: 46px; min-width: 46px; display: grid; place-items: center; color: var(--ink); }
+.replay-controls button:last-child { width: 58px; font-size: 13px; }
+.replay-controls button:is(:hover,[aria-pressed=true]) { color: var(--accent); }
+.replay-controls input { min-width: 0; flex: 1; height: 30px; margin: 0; cursor: pointer; accent-color: var(--accent); }
+.replay-controls button:focus-visible { outline-offset: -4px; }
+.match-replay a { display: block; padding: 16px; text-align: center; text-decoration: underline; }
+@media (max-height: 780px) {
+  .panel-content:has(.match-replay) { padding-top: 18px; }
+  .panel-content:has(.match-replay) :is(.panel-intro,.actions) { margin-bottom: 15px; }
+}
+.replay-controls input {
+  appearance: none; background: linear-gradient(var(--accent), var(--accent)) no-repeat left center,
+    linear-gradient(#535356, #535356) no-repeat left center;
+}
+.replay-controls input::-webkit-slider-thumb {
+  appearance: none; width: 11px; height: 11px; border-radius: 50%; background: var(--ink);
+}
+.replay-controls input::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--ink); }

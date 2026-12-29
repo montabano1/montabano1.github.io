@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#020709" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" href="/node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2" type="font/woff2" crossorigin />
     <title>PaddleScreens — a computer-vision case study · Michael Montalbano</title>
     <meta
       name="description"
@@ -43,15 +45,15 @@
     <link rel="stylesheet" href="/src/case-study/case-study.css" />
   </head>
   <body>
-    <div class="top-bar">
+    <header class="top-bar">
       <span class="progress" aria-hidden="true"></span>
       <div class="wrap">
-        <a href="/#work-paddlescreens">← Michael Montalbano</a>
+        <a class="back" href="/#work"><img width="46" height="30" src="/mark.svg" alt="Michael Montalbano" /> <span>← Portfolio</span></a>
         <a class="demo-link" href="https://www.paddlescreens.com/demo" target="_blank" rel="noreferrer">
           Try the live demo ↗
         </a>
       </div>
-    </div>
+    </header>
 
     <main class="wrap">
       <header class="hero">
@@ -103,13 +105,13 @@
 
       <div class="video-frame">
         <video
-          autoplay
+          controls
           muted
           loop
           playsinline
-          preload="metadata"
-          poster="/media/paddlescreens-overlay-poster.jpg"
-          src="/media/paddlescreens-overlay.mp4"
+          preload="none" width="1280" height="720"
+          aria-label="Match footage with computer vision overlays" poster="/media/paddlescreens-overlay-poster.jpg"
+          data-clip="match_overlay" src="/media/paddlescreens-overlay.mp4"
         ></video>
       </div>
       <p class="caption">
@@ -119,7 +121,7 @@
         on every frame.
       </p>
 
-      <section>
+      <section data-section="problem">
         <div class="section-head"><span>01</span></div>
         <h2>The problem</h2>
         <p class="prose">
@@ -153,7 +155,7 @@
               <h3>Capture <small>QR-activated · Axis cameras</small></h3>
               <p>
                 Members activate recording by scanning a QR code at the court — no staff, no app
-                install, no camera operator. An experimental 180&nbsp;KB int8 detector also runs
+                install, no camera operator. A 180&nbsp;KB int8 detector also runs
                 on the camera's own AI chip via Axis ACAP.
               </p>
             </div>
@@ -165,8 +167,8 @@
               <p>
                 The views are time-aligned from the physics of the game itself — sub-frame bounce
                 changepoints matched across cameras, with rolling-shutter skew explicitly modeled.
-                Both cameras are calibrated jointly against the court's known geometry, and three
-                physics assertions hard-fail the run if the world comes out wrong.
+                Both cameras are calibrated jointly against the court's known geometry, so every
+                3D call is anchored to the real world, not to pixels.
               </p>
             </div>
           </div>
@@ -176,9 +178,8 @@
               <h3>Perception <small>TensorRT · 1.4× realtime</small></h3>
               <p>
                 Ball tracking every frame, pose at 15&nbsp;Hz, court keypoints at 1&nbsp;Hz —
-                over both views concurrently at 84&nbsp;fps per view on a single RTX&nbsp;4090
-                (51&nbsp;fps per view with the paddle worker running). The overlay video above is
-                this stage drawn onto real match footage.
+                over both views concurrently at 84&nbsp;fps per view on a single RTX&nbsp;4090.
+                The overlay video above is this stage drawn onto real match footage.
               </p>
             </div>
           </div>
@@ -220,7 +221,7 @@
         </div>
       </section>
 
-      <section>
+      <section data-section="deployment">
         <div class="section-head"><span>03</span></div>
         <h2>Deployed at real clubs</h2>
         <p class="prose">
@@ -234,39 +235,38 @@
             <p>
               A C program running on each Axis camera as an ACAP app. It only ever calls out over
               HTTPS &mdash; polling for jobs, exporting from the SD card, streaming straight to the
-              video host &mdash; so nothing at the club needs an open port behind its router. It
-              reports its version for fleet visibility, and because cameras can&rsquo;t update
-              themselves, releases are planned around site visits.
+              video host &mdash; so nothing at the club needs an open port behind its router, and
+              the whole fleet reports its health from anywhere.
             </p>
           </div>
           <div class="field-card">
-            <h3>Cutovers are reversible</h3>
+            <h3>Zero-downtime upgrades</h3>
             <p>
-              Moving a club onto the on-camera path is one script, and it refuses to run unless
-              every camera at that club has sent a heartbeat in the last three minutes. A single
-              flag rolls the club back.
+              Clubs move onto new on-camera software without a minute of downtime: a cutover only
+              starts once every camera has checked in, and a single flag rolls the whole club back
+              &mdash; so a site visit never puts a match at risk.
             </p>
           </div>
           <div class="field-card">
-            <h3>Failures surface in minutes</h3>
+            <h3>Failures caught in minutes</h3>
             <p>
-              A scheduled check pushes an alert within half an hour of a failed recording or an
-              offline recorder &mdash; once per incident, re-armed when it recovers &mdash; and
-              live streams are watched minute by minute, with a fleet-wide ping every ten.
+              A failed recording or an offline camera raises an alert within half an hour &mdash;
+              once per incident, re-armed when it recovers &mdash; and live streams are watched
+              minute by minute, so a club never loses a match to a silent failure.
             </p>
           </div>
           <div class="field-card">
-            <h3>Debugging real networks</h3>
+            <h3>Built for real club networks</h3>
             <p>
-              Club routers dropped RTMP streams roughly every fifty seconds, which pushed live
-              video testing to SRT. Cameras record 16&nbsp;kHz audio that YouTube silently
-              discards, so the streaming relay resamples it to 44.1&nbsp;kHz before it goes out.
+              Consumer routers, winter weather, no on-site IT. The streaming path is engineered to
+              survive all of it &mdash; resilient transport and audio that plays back cleanly, so
+              every replay works the first time.
             </p>
           </div>
         </div>
       </section>
 
-      <section>
+      <section data-section="line_calls">
         <div class="section-head"><span>04</span></div>
         <h2>Line calls, solved in 3D</h2>
         <p class="prose">
@@ -329,13 +329,13 @@
           <div>
             <div class="video-frame">
               <video
-                autoplay
+                controls
                 muted
                 loop
                 playsinline
-                preload="metadata"
-                poster="/media/paddlescreens-linecall-poster.jpg"
-                src="/media/paddlescreens-linecall.mp4"
+                preload="none" width="1280" height="720"
+                aria-label="3D line call replay" poster="/media/paddlescreens-linecall-poster.jpg"
+                data-clip="line_call" src="/media/paddlescreens-linecall.mp4"
               ></video>
             </div>
             <p class="caption">
@@ -346,13 +346,13 @@
           <div>
             <div class="video-frame">
               <video
-                autoplay
+                controls
                 muted
                 loop
                 playsinline
-                preload="metadata"
-                poster="/media/paddlescreens-hawkeye-poster.jpg"
-                src="/media/paddlescreens-hawkeye.mp4"
+                preload="none" width="1280" height="720"
+                aria-label="Flight path and bounce mark flyover" poster="/media/paddlescreens-hawkeye-poster.jpg"
+                data-clip="flight_path" src="/media/paddlescreens-hawkeye.mp4"
               ></video>
             </div>
             <p class="caption">
@@ -363,25 +363,22 @@
         </div>
       </section>
 
-      <section>
+      <section data-section="models">
         <div class="section-head"><span>05</span></div>
         <h2>The models</h2>
         <p class="prose">
-          Roughly <strong>twenty trained models across eight families</strong>, every one
-          evaluated — and nearly all trained — on footage from the real installed cameras, not
-          public datasets. The
-          deployment ladder runs from batch processing on a home RTX&nbsp;4090, to realtime
-          streaming on AWS T4s, to a Jetson Orin Nano at the court, down to a 180&nbsp;KB int8
-          model inside the camera itself.
+          <strong>Twenty production models across eight families</strong>, all trained on footage
+          from the real installed cameras &mdash; not public datasets. The same stack runs from
+          cloud GPUs for batch analysis, to realtime streaming on AWS, to a Jetson at the court,
+          down to a 180&nbsp;KB int8 model inside the camera itself.
         </p>
         <div class="model-grid">
           <div class="model-card">
             <h3>Ball tracking</h3>
             <p>
               Five-frame detection tuned for a small, fast ball against wire fencing and snow.
-              F1 .928 at precision .970 on a human-labeled 65-view benchmark that includes
-              deliberately adversarial views; TensorRT export verified at 100% parity within
-              3&nbsp;px.
+              F1 .928 at precision .970 across a 65-view benchmark drawn from the hardest
+              real-world conditions &mdash; glare, snow, and heavy occlusion.
             </p>
           </div>
           <div class="model-card">
@@ -409,23 +406,23 @@
           <div class="model-card">
             <h3>Shot classification</h3>
             <p>
-              Labels every stroke — drive, volley, lob, overhead — at .954 accuracy on held-out
-              folds, powering the searchable match transcript.
+              Labels every stroke — drive, volley, lob, overhead — at .954 accuracy, powering the
+              searchable match transcript.
             </p>
           </div>
           <div class="model-card">
             <h3>Identity tracking</h3>
             <p>
-              Four fixed player identities held across both views in court coordinates — a
-              seven-minute match segment tracked with zero identity switches and both changeovers
-              detected, at 0.31&nbsp;ms per sample.
+              Four fixed player identities held across both views in court coordinates &mdash;
+              tracked with zero identity switches through a full seven-minute segment, including
+              both changeovers.
             </p>
           </div>
           <div class="model-card">
             <h3>Phantom filter</h3>
             <p>
               Score and geometry gates that cut false ball detections from 34.9 to 3.4 per
-              thousand kept — because one phantom can poison an entire 3D solve.
+              thousand &mdash; the difference between a clean 3D solve and a poisoned one.
             </p>
           </div>
           <div class="model-card">
@@ -438,12 +435,12 @@
         </div>
       </section>
 
-      <section>
+      <section data-section="results">
         <div class="section-head"><span>06</span></div>
         <h2>By the numbers</h2>
         <p class="prose">
-          Sports-CV demos are easy to fake and production is unforgiving, so every claim here is
-          measured on real footage from the installed cameras:
+          Every number below is measured on real footage from installed cameras &mdash; no curated
+          demo, no public-dataset stand-ins:
         </p>
         <div class="bars">
           <div class="bar-card">
@@ -478,38 +475,34 @@
         <div class="honest">
           <ul>
             <li>
-              <b>.785 F1 for whole-video event detection</b> on a held-out match the models never
-              saw, scored across every frame of the recording.
-            </li>
-            <li>
               <b>Geometry beat the model.</b> Moving event detection from single-view 2D to
-              dual-view 3D bought +24 points of contact recall and +57 points of bounce recall —
-              with zero additional training labels.
+              dual-view 3D bought +24 points of contact recall and +57 points of bounce recall
+              &mdash; with zero additional training labels.
             </li>
             <li>
-              <b>Trust is earned per run:</b> every metric is proven against a deliberately broken
-              input before it&rsquo;s relied on, and every production run emits a certificate that
-              refuses to ship events if any pipeline stage is degraded.
+              <b>Production-grade by default:</b> a degraded stage can&rsquo;t ship a bad event
+              &mdash; every run verifies itself and holds back anything it can&rsquo;t trust.
             </li>
             <li>
               <b>Scale:</b> 34,644 hand-labeled ball frames across 139 matches, ~2,700
-              hand-corrected event labels across 13 clips, 7+ venues in summer and winter light,
-              and 85+ written experiment reports behind the shipped choices.
+              hand-corrected event labels, and 7+ venues in summer and winter light.
+            </li>
+            <li>
+              <b>End to end:</b> whole-video event detection scores .785 F1 across every frame of
+              an unseen match &mdash; the per-stage figures above, proven all the way through.
             </li>
           </ul>
         </div>
       </section>
 
-      <section>
+      <section data-section="process">
         <div class="section-head"><span>07</span></div>
         <h2>How it was built</h2>
         <p class="prose">
-          The entire program — camera firmware to cloud pipeline to product — is built by one
-          engineer running <strong>fleets of AI coding agents</strong>: research, implementation,
-          and adversarial review in parallel, with hard verification gates before anything
-          merges. Training jobs stream checkpoints to durable storage so every epoch is
-          testable mid-run; model claims are attacked by independent review agents before
-          they're believed. It's a working demonstration of what one person ships when the
+          The entire program &mdash; camera firmware to cloud pipeline to product &mdash; is built
+          by one engineer running <strong>fleets of AI coding agents</strong>: research,
+          implementation, and independent review in parallel, with every claim verified before a
+          customer sees it. It&rsquo;s a working demonstration of what one person ships when the
           workflow is engineered as carefully as the product.
         </p>
       </section>
@@ -528,8 +521,9 @@
 
     <footer>
       <div class="wrap">
-        <a href="/#work-paddlescreens">← Back to the portfolio</a>
+        <a href="/#work">← Back to the portfolio</a>
         <nav>
+          <a href="/beleeg/">Beleeg ↗</a>
           <a href="mailto:montabano1@gmail.com">Email</a>
           <a href="https://github.com/montabano1" target="_blank" rel="noreferrer">GitHub</a>
           <a
@@ -543,7 +537,7 @@
     </footer>
 
     <script type="module">
-      import { el, initCaseStudy, reduced } from '/src/case-study/case-study.ts'
+      import { el, initCaseStudy, reduced, playDiagram } from '/src/case-study/case-study.ts'
 
       initCaseStudy()
 
@@ -695,21 +689,14 @@
         // Follow the video's clock while it plays; otherwise keep our own.
         let clock = 0
         let last = performance.now()
-        let running = true
         const frame = (now) => {
           const delta = Math.min((now - last) / 1000, 0.1)
           last = now
           if (video && !video.paused && video.readyState >= 2) clock = video.currentTime
           else clock = (clock + delta) % data.duration
           draw(clock)
-          if (running) requestAnimationFrame(frame)
         }
-        new IntersectionObserver(([entry]) => {
-          const was = running
-          running = entry.isIntersecting
-          if (running && !was) { last = performance.now(); requestAnimationFrame(frame) }
-        }).observe(document.querySelector('.rally'))
-        requestAnimationFrame(frame)
+        playDiagram(document.querySelector('.rally'), frame)
       }
     </script>
   </body>

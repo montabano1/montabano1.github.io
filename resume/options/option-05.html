@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Michael Montalbano — Résumé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      @page { size: Letter; margin: 0; }
+
+      * { box-sizing: border-box; }
+
+      :root {
+        --ink: #0f1720;
+        --body: #2f3844;
+        --muted: #6b7582;
+        --faint: #9aa3ae;
+        --accent: #1d5bd8;
+        --accent-soft: #eaf0fc;
+        --rule: #d9dee4;
+        --grid: #c5cfdc;
+      }
+
+      body {
+        margin: 0;
+        color: var(--body);
+        font: 400 8.9pt/1.45 'IBM Plex Sans', sans-serif;
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a { color: inherit; text-decoration: none; }
+
+      .mono { font-family: 'IBM Plex Mono', monospace; }
+
+      .page {
+        width: 8.5in;
+        min-height: 11in;
+        position: relative;
+      }
+
+      /* ---------- Header: blueprint grid band ---------- */
+      header {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 24px;
+        padding: 0.42in 0.5in 0.24in;
+        background-color: #f8fafd;
+        background-image:
+          radial-gradient(circle, var(--grid) 0.9px, transparent 1.1px);
+        background-size: 10px 10px;
+        background-position: 5px 5px;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      /* registration tick marks at header corners */
+      header::before,
+      header::after {
+        position: absolute;
+        bottom: -4px;
+        width: 1px;
+        height: 7px;
+        background: var(--ink);
+        content: '';
+      }
+      header::before { left: 0.5in; }
+      header::after { right: 0.5in; }
+
+      .eyebrow {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font: 500 7.2pt/1 'IBM Plex Mono', monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .eyebrow b { color: var(--accent); font-weight: 600; }
+
+      h1 {
+        margin: 0;
+        color: var(--ink);
+        font: 600 27pt/1 'IBM Plex Sans', sans-serif;
+        letter-spacing: -0.02em;
+      }
+
+      .role {
+        margin: 7px 0 11px;
+        color: var(--accent);
+        font-size: 11pt;
+        font-weight: 600;
+      }
+
+      .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px 18px;
+        color: var(--ink);
+        font: 400 8pt/1.3 'IBM Plex Mono', monospace;
+      }
+      .contact span::before {
+        margin-right: 5px;
+        color: var(--accent);
+        font-weight: 600;
+        content: attr(data-k);
+      }
+
+      .frame {
+        position: relative;
+        padding: 5px;
+        border: 1px solid var(--rule);
+        background: #fff;
+      }
+      /* crop marks around the photo */
+      .frame::before,
+      .frame::after {
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        border-color: var(--accent);
+        border-style: solid;
+        content: '';
+      }
+      .frame::before { top: -3px; left: -3px; border-width: 1.5px 0 0 1.5px; }
+      .frame::after { right: -3px; bottom: -3px; border-width: 0 1.5px 1.5px 0; }
+
+      .photo {
+        display: block;
+        width: 0.98in;
+        height: 1.08in;
+        object-fit: cover;
+        filter: grayscale(0.15);
+      }
+
+      /* ---------- Body ---------- */
+      .columns {
+        display: grid;
+        grid-template-columns: 1fr 3.05in;
+        gap: 26px;
+        padding: 0.3in 0.5in 0.3in;
+      }
+
+      .col-right {
+        padding-left: 22px;
+        border-left: 1px dashed var(--rule);
+        margin-left: -4px;
+      }
+
+      h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin: 24px 0 11px;
+        color: var(--ink);
+        font: 600 8pt/1 'IBM Plex Mono', monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      h2 .idx { color: var(--accent); letter-spacing: 0.02em; }
+      h2::after {
+        flex: 1;
+        height: 1px;
+        align-self: center;
+        background: var(--rule);
+        content: '';
+      }
+      section:first-child h2 { margin-top: 0; }
+
+      /* Entries */
+      .entry { margin: 0 0 15px; break-inside: avoid; }
+
+      .entry-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .entry h3 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 10pt;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+      }
+
+      .when {
+        flex: none;
+        color: var(--muted);
+        font: 400 7.6pt/1 'IBM Plex Mono', monospace;
+        letter-spacing: -0.01em;
+      }
+
+      .org {
+        margin: 1px 0 3px;
+        color: var(--accent);
+        font-size: 8.9pt;
+        font-weight: 500;
+      }
+      .org span {
+        color: var(--muted);
+        font: 400 7.6pt 'IBM Plex Mono', monospace;
+      }
+
+      ul { margin: 0; padding: 0; list-style: none; }
+
+      li {
+        position: relative;
+        margin: 3px 0;
+        padding-left: 12px;
+      }
+      li::before {
+        position: absolute;
+        top: 0.62em;
+        left: 1px;
+        width: 5px;
+        height: 1px;
+        background: var(--accent);
+        content: '';
+      }
+
+      /* Projects */
+      .project { margin: 0 0 18px; break-inside: avoid; }
+
+      .project-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .project h3 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 10.2pt;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .project h3 small {
+        margin-left: 4px;
+        color: var(--muted);
+        font: 400 7pt 'IBM Plex Mono', monospace;
+      }
+
+      .links {
+        display: flex;
+        gap: 8px;
+        font: 500 7.2pt/1 'IBM Plex Mono', monospace;
+      }
+      .links a {
+        color: var(--accent);
+        border-bottom: 1px solid #b7c9f1;
+        padding-bottom: 1px;
+      }
+      .links a::after { content: ' ↗'; font-size: 0.9em; }
+
+      .lede {
+        margin: 3px 0 3px;
+        color: var(--ink);
+        font-size: 8.7pt;
+        font-weight: 500;
+      }
+
+      /* Skills */
+      .skills-label {
+        margin: 0 0 4px;
+        color: var(--muted);
+        font: 500 7.2pt/1 'IBM Plex Mono', monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 3px; margin: 0 0 9px; }
+      .chips span {
+        padding: 1px 6px;
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        color: var(--ink);
+        font: 400 7.7pt/1.45 'IBM Plex Mono', monospace;
+        background: #fff;
+      }
+      .chips.personal span {
+        border-color: #c9d7f5;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-weight: 500;
+      }
+
+      .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .edu-grid .entry { margin: 0; }
+      .edu-grid h3 { font-size: 9.4pt; }
+      .edu-grid .org span { display: block; margin-top: 1px; }
+
+      .inline-link {
+        color: var(--accent);
+        border-bottom: 1px solid #b7c9f1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div>
+          <p class="eyebrow"><b>~/</b>résumé &nbsp;·&nbsp; New York, NY</p>
+          <h1>Michael Montalbano</h1>
+          <p class="role">Principal Engineer · AI &amp; Computer Vision Products</p>
+          <div class="contact">
+            <span data-k="tel">+1-914-589-4003</span>
+            <span data-k="@"><a href="mailto:montabano1@gmail.com">montabano1@gmail.com</a></span>
+            <span data-k="www"><a href="https://www.michaelmontalbano.com">michaelmontalbano.com</a></span>
+          </div>
+        </div>
+        <div class="frame"><img class="photo" src="../photo.jpg" alt="" /></div>
+      </header>
+
+      <div class="columns">
+        <div>
+          <section>
+            <h2><span class="idx">01</span>Experience</h2>
+            <div class="entry">
+              <div class="entry-head"><h3>Principal Engineer</h3><span class="when">Apr 2025 – Present</span></div>
+              <p class="org">Capital One</p>
+              <ul>
+                <li>Account Opening iOS Engineering Team Lead.</li>
+                <li>&ldquo;Top Dog&rdquo; winner for AI Championing and Collaboration &mdash; an award for influence across all engineering teams.</li>
+              </ul>
+            </div>
+            <div class="entry">
+              <div class="entry-head"><h3>E5 Software Engineer, Full Stack</h3><span class="when">Mar 2020 – Dec 2024</span></div>
+              <p class="org">Meta <span>· Remote</span></p>
+              <ul>
+                <li>Built and shipped Orion Glasses &mdash; the first AR glasses prototype on the market &mdash; using C++, Kotlin, and React Native.</li>
+                <li>Integrated wearable devices (Ray-Ban Meta, smart glasses, smartwatch) with Meta&rsquo;s iOS family of apps for peer-to-peer video calling using React, Obj&#8209;C, and C++.</li>
+                <li>Led the Instagram iOS smartwatch team.</li>
+              </ul>
+            </div>
+            <div class="entry">
+              <div class="entry-head"><h3>Senior iOS Developer / Project Manager</h3><span class="when">2019 – 2020</span></div>
+              <p class="org">EarthCam, Inc. <span>· Saddle River, NJ</span></p>
+              <ul>
+                <li>Oversaw iOS development of four live-production apps in Swift and Obj&#8209;C.</li>
+                <li>Decreased crash frequency from 4.8% to 0.7% of all users.</li>
+              </ul>
+            </div>
+            <div class="entry">
+              <div class="entry-head"><h3>Math Professor</h3><span class="when">2011 – 2018</span></div>
+              <p class="org">University of Bridgeport <span>· Bridgeport, CT</span></p>
+              <ul>
+                <li>Developed a new placement exam with an algorithm that cut initial math-class dropouts by 17%.</li>
+                <li>Taught Differential Equations and Multivariable Calculus.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section>
+            <h2><span class="idx">03</span>Skills</h2>
+            <p class="skills-label">Technical</p>
+            <div class="chips">
+              <span>AI Agents</span><span>Claude</span><span>MCP</span><span>Computer Vision</span><span>ML</span>
+              <span>Python</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>React Native</span>
+              <span>Swift</span><span>SwiftUI</span><span>C++</span><span>C</span><span>Kotlin</span><span>Obj&#8209;C</span>
+              <span>Node</span><span>PostgreSQL</span><span>Supabase</span><span>Firebase</span><span>AWS</span><span>GCP</span><span>Stripe</span>
+            </div>
+            <p class="skills-label">Personal</p>
+            <div class="chips personal">
+              <span>Problem Solver</span><span>Fast Learner</span><span>Embrace Challenges</span>
+              <span>Team Player</span><span>Creative Spirit</span><span>Curious Leader</span>
+            </div>
+          </section>
+
+          <section>
+            <h2><span class="idx">04</span>Education</h2>
+            <div class="edu-grid">
+              <div class="entry">
+                <h3>Bachelors in Mathematics</h3>
+                <p class="org">Carnegie Mellon University <span>2004 – 2008</span></p>
+              </div>
+              <div class="entry">
+                <h3>Masters in Math Education</h3>
+                <p class="org">Columbia University <span>2009 – 2010</span></p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-right">
+          <section>
+            <h2><span class="idx">02</span>Projects</h2>
+            <div class="project">
+              <div class="project-head">
+                <h3>PaddleScreens</h3>
+                <span class="links"><a href="https://www.paddlescreens.com/demo">demo</a><a href="https://www.michaelmontalbano.com/paddlescreens/">case study</a></span>
+              </div>
+              <p class="lede">Computer vision match analytics for platform tennis &mdash; running at 8 clubs with 900+ match videos.</p>
+              <ul>
+                <li>Trained and fine-tuned models for ball tracking, player pose, and court segmentation, with 3D flight solving for line calls.</li>
+                <li>Industrial cameras activated by scanning a QR code on court; I wrote the recorder that runs on each camera to record, upload, and stream.</li>
+                <li>Super easy UI to see match statistics, replays, and close line calls.</li>
+              </ul>
+            </div>
+            <div class="project">
+              <div class="project-head">
+                <h3>Beleeg</h3>
+                <span class="links"><a href="https://beleeg.com">live</a><a href="https://www.michaelmontalbano.com/beleeg/">case study</a></span>
+              </div>
+              <p class="lede">League software for amateur sports, with lebrAIn &mdash; an AI copilot that runs the league from a single sentence.</p>
+              <ul>
+                <li>43 actions &mdash; rain-outs, division emails, score disputes, dues &mdash; each one tap to confirm.</li>
+                <li>Its MCP server lets Claude and Meta Muse run leagues; among the first apps submitted to Muse.</li>
+                <li>Web and mobile, shipped solo in four months.</li>
+              </ul>
+            </div>
+            <div class="project">
+              <div class="project-head">
+                <h3>RecruitPlan <small>co-built</small></h3>
+                <span class="links"><a href="https://www.recruitplan.com">live</a></span>
+              </div>
+              <p class="lede">College lacrosse recruiting on real commitment data &mdash; used by Laxachusetts, one of the top girls&rsquo; programs in the country.</p>
+              <ul>
+                <li>Built the placement model, trained on ~34,000 real commitments, that places athletes across 12 tiers from top D1 to NAIA.</li>
+                <li>Daily data pipelines for 588 college programs and 62,000 roster players.</li>
+              </ul>
+            </div>
+            <div class="project">
+              <div class="project-head">
+                <h3>Tutorius Math</h3>
+                <span class="links"><a href="https://apps.apple.com/us/app/tutorius-math/id1544620273">app</a><a href="https://tutoriusmath.com/">website</a></span>
+              </div>
+              <p class="lede">A full stack iOS app providing premium tutoring to underprivileged students &mdash; 10,000+ downloads in its first year.</p>
+              <ul>
+                <li>Invented a Swift algorithm for inline LaTeX equations, answering an <a class="inline-link" href="https://stackoverflow.com/questions/53978178/swift-display-latex-math-expressions-inline/">unanswered Stack Overflow question</a>.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -23,7 +23,7 @@ for (const shot of shots) {
     timeout: 60000,
   })
   if (process.env.OPEN_PANEL) {
-    await page.getByRole('button', { name: /Selected work/i }).click()
+    await page.locator('.sequence-nav').getByRole('link', { name: 'PaddleScreens · Selected work' }).click()
     await page.waitForTimeout(2200)
     await page.screenshot({
       path: `${outDir}/shot-${shot.name}-panel.png`,

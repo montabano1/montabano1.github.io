@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- One turn of the static helix poster, with the second strand half a turn ahead. -->
+  <defs>
+    <path id="turn" d="M195 0 C195 78 102 154 0 222.5 S-195 350 -195 408
+      S-102 525.5 0 593.5 S195 738 195 816"/>
+    <filter id="soft" x="-35%" width="170%"><feGaussianBlur stdDeviation="23"/></filter>
+  </defs>
+  <g transform="translate(500 500) rotate(31.6) translate(0 -686)"
+    filter="url(#soft)" fill="none" stroke="white" stroke-width="100" stroke-linecap="round">
+    <g opacity=".56">
+      <use href="#turn"/>
+      <use href="#turn" y="816"/>
+    </g>
+    <use href="#turn" y="-408"/>
+    <use href="#turn" y="408"/>
+    <use href="#turn" y="1224"/>
+  </g>
+</svg>

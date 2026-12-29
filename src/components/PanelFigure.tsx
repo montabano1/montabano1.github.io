@@ -1,3 +1,4 @@
+import { MatchReplay } from './MatchReplay'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 export type FigureKind =
@@ -56,153 +57,6 @@ function Frame({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-/* ---------------------------------------------------------------- court */
-
-// The real tracking behind the case-study video (session msxA): the 3D ball
-// solve, physics events, and the four ReID-tracked players, in feet — x across
-// the 30 ft enclosure, y along its 60 ft, z up. Mirrored to match camera 2.
-type Rally = {
-  fps: number
-  duration: number
-  playerFps: number
-  ball: ([number, number, number] | null)[]
-  events: { t: number; type: string; pos: [number, number, number] }[]
-  players: ([number, number] | null)[][]
-}
-
-let rallyRequest: Promise<Rally> | null = null
-const loadRally = () => (rallyRequest ??= fetch('/media/paddlescreens-rally.json').then((r) => r.json() as Promise<Rally>))
-
-function project(x: number, y: number, z = 0) {
-  const u = (30 - x) / 30
-  const v = 1 - y / 60
-  const half = 96 + v * 118
-  return { x: W / 2 + (u - 0.5) * 2 * half, y: 22 + v * 86 - z * (half / 15) * 0.4 }
-}
-
-function courtLine(x0: number, y0: number, x1: number, y1: number, z = 0) {
-  const a = project(x0, y0, z)
-  const b = project(x1, y1, z)
-  return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}`
-}
-
-const PLAYER_COLORS = ['#62e6d2', '#ffb15c', '#ff6474', '#a7d957']
-
-function CourtFigure({ reducedMotion }: { reducedMotion: boolean }) {
-  const ball = useRef<SVGCircleElement>(null)
-  const shadow = useRef<SVGEllipseElement>(null)
-  const trail = useRef<SVGPolylineElement>(null)
-  const ripple = useRef<SVGEllipseElement>(null)
-  const players = useRef<(SVGCircleElement | null)[]>([])
-  const rally = useRef<Rally | null>(null)
-  const lastT = useRef(0)
-  const [, setLoaded] = useState(false)
-
-  useEffect(() => {
-    let alive = true
-    void loadRally().then((data) => {
-      if (!alive) return
-      rally.current = data
-      setLoaded(true)
-    })
-    return () => { alive = false }
-  }, [])
-
-  useFrameLoop((seconds) => {
-    const data = rally.current
-    if (!data) return
-    const t = reducedMotion ? 1.4 : seconds % data.duration
-    const i = Math.floor(t * data.fps)
-    const f = t * data.fps - i
-    const a = data.ball[i]
-    const b = data.ball[i + 1] ?? a
-    const visible = Boolean(a)
-    ball.current?.setAttribute('opacity', visible ? '1' : '0')
-    shadow.current?.setAttribute('opacity', visible ? '1' : '0')
-    if (a && b) {
-      const x = a[0] + (b[0] - a[0]) * f
-      const y = a[1] + (b[1] - a[1]) * f
-      const z = a[2] + (b[2] - a[2]) * f
-      const p = project(x, y, z)
-      const g = project(x, y)
-      const radius = 2.2 + (1 - y / 60) * 2
-      ball.current?.setAttribute('cx', p.x.toFixed(1))
-      ball.current?.setAttribute('cy', p.y.toFixed(1))
-      ball.current?.setAttribute('r', radius.toFixed(2))
-      shadow.current?.setAttribute('cx', g.x.toFixed(1))
-      shadow.current?.setAttribute('cy', g.y.toFixed(1))
-      shadow.current?.setAttribute('rx', (radius * Math.max(0.5, 1.3 - z / 12)).toFixed(2))
-    }
-    // The last ~0.5 s of flight, broken at any gap in the track.
-    const points: string[] = []
-    for (let k = i; k > i - 15 && k >= 0; k -= 1) {
-      const sample = data.ball[k]
-      if (!sample) break
-      const p = project(sample[0], sample[1], sample[2])
-      points.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`)
-    }
-    trail.current?.setAttribute('points', points.join(' '))
-
-    // A ripple where each real bounce lands.
-    const bounce = data.events.find((event) => event.type === 'bounce' && event.t > lastT.current && event.t <= t)
-    lastT.current = t
-    if (bounce && ripple.current) {
-      const p = project(bounce.pos[0], bounce.pos[1])
-      ripple.current.setAttribute('cx', p.x.toFixed(1))
-      ripple.current.setAttribute('cy', p.y.toFixed(1))
-      ripple.current.classList.remove('is-bouncing')
-      void ripple.current.getBoundingClientRect()
-      ripple.current.classList.add('is-bouncing')
-    }
-
-    const pi = Math.floor(t * data.playerFps)
-    const pf = t * data.playerFps - pi
-    const row = data.players[pi]
-    const next = data.players[pi + 1] ?? row
-    row?.forEach((spot, index) => {
-      const node = players.current[index]
-      if (!spot || !node) return
-      const to = next?.[index] ?? spot
-      const p = project(spot[0] + (to[0] - spot[0]) * pf, spot[1] + (to[1] - spot[1]) * pf)
-      node.setAttribute('cx', p.x.toFixed(1))
-      node.setAttribute('cy', (p.y - 3).toFixed(1))
-    })
-  }, true)
-
-  const deck = [project(0, 60), project(30, 60), project(30, 0), project(0, 0)]
-  const cameraFar = project(15, 62)
-  const cameraNear = { x: W / 2, y: H - 4 }
-
-  return (
-    <Frame label="The real tracking from a PaddleScreens match: both cameras, the ball's 3D flight and bounces, and four tracked players">
-      <defs>
-        <linearGradient id="cone-far" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="currentColor" stopOpacity="0.28" />
-          <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="cone-near" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="currentColor" stopOpacity="0.22" />
-          <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path className="fig-cone" d={`M${cameraFar.x} ${cameraFar.y}L${project(0.5, 20).x} ${project(0.5, 20).y}L${project(29.5, 20).x} ${project(29.5, 20).y}Z`} fill="url(#cone-far)" />
-      <path className="fig-cone is-delayed" d={`M${cameraNear.x} ${cameraNear.y}L${project(1, 42).x} ${project(1, 42).y}L${project(29, 42).x} ${project(29, 42).y}Z`} fill="url(#cone-near)" />
-      <polygon points={deck.map((point) => `${point.x},${point.y}`).join(' ')} className="fig-court" />
-      <path className="fig-court-lines" d={[courtLine(5, 8, 25, 8), courtLine(25, 8, 25, 52), courtLine(25, 52, 5, 52), courtLine(5, 52, 5, 8)].join('')} />
-      <path className="fig-net" d={courtLine(4, 30, 26, 30, 3.08)} />
-      <rect className="fig-camera" x={cameraFar.x - 7} y={cameraFar.y - 5} width="14" height="8" rx="2" />
-      <rect className="fig-camera" x={cameraNear.x - 8} y={cameraNear.y - 6} width="16" height="9" rx="2" />
-      <ellipse ref={ripple} className="fig-ripple" cx="-20" cy="-20" rx="9" ry="3.2" />
-      {PLAYER_COLORS.map((color, index) => (
-        <circle key={color} ref={(node) => { players.current[index] = node }} className="fig-player" r="3.4" cx="-20" cy="-20" stroke={color} />
-      ))}
-      <polyline ref={trail} className="fig-trail" points="" />
-      <ellipse ref={shadow} className="fig-shadow" cx="-20" cy="-20" rx="3" ry="1.2" />
-      <circle ref={ball} className="fig-ball" cx="-20" cy="-20" r="3" />
-    </Frame>
-  )
-}
-
 /* ------------------------------------------------------------- timeline */
 
 const CAREER = [
@@ -214,6 +68,7 @@ const CAREER = [
 function TimelineFigure({ sequenceId }: { sequenceId: string }) {
   const start = 2018.6
   const end = 2027
+  const selected = CAREER.find((role) => role.id === sequenceId)!
   const x = (year: number) => 24 + ((year - start) / (end - start)) * (W - 48)
   return (
     <Frame label="Career timeline from 2019 to today, with this role highlighted">
@@ -226,23 +81,14 @@ function TimelineFigure({ sequenceId }: { sequenceId: string }) {
           </text>
         </g>
       ))}
-      {CAREER.map((role, index) => {
-        const active = role.id === sequenceId
-        return (
-          <g key={role.id} className={`fig-role ${active ? 'is-active' : ''}`} style={{ animationDelay: `${0.9 + index * 0.14}s` }}>
-            <rect
-              x={x(role.from)}
-              y={active ? 46 : 58}
-              width={x(role.to) - x(role.from)}
-              height={active ? 22 : 12}
-              rx={active ? 11 : 6}
-            />
-            <text className="fig-caption" x={x(role.from) + 2} y={active ? 36 : 50}>
-              {role.label}
-            </text>
-          </g>
-        )
-      })}
+      {CAREER.map((role) => (
+        <g key={role.id} className={`fig-role ${role.id === sequenceId ? 'is-active' : ''}`}>
+          <rect x={x(role.from)} y="55" width={x(role.to) - x(role.from)} height="12" rx="6" />
+          <text className="fig-caption" x={x(role.from) + 2} y="42">{role.label}</text>
+        </g>
+      ))}
+      <rect className="fig-highlight" y="51" height="20" rx="10"
+        style={{ x: x(selected.from), width: x(selected.to) - x(selected.from) }} />
       <circle className="fig-now" cx={x(2026.73)} cy="88" r="4" />
     </Frame>
   )
@@ -718,7 +564,7 @@ function RouteFigure() {
 export function PanelFigure({ kind, sequenceId, reducedMotion }: FigureProps) {
   switch (kind) {
     case 'court':
-      return <CourtFigure reducedMotion={reducedMotion} />
+      return <MatchReplay reducedMotion={reducedMotion} />
     case 'timeline':
       return <TimelineFigure sequenceId={sequenceId} />
     case 'splats':
