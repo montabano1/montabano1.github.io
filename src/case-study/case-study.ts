@@ -5,6 +5,7 @@
  */
 
 import { initAnalytics, observeSections, onVisibleFor, track } from '../analytics'
+import '../inputModality'
 
 export const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 

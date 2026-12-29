@@ -25,15 +25,15 @@
   opacity: var(--reveal); -webkit-font-smoothing: antialiased;
 }
 .connector-row:focus-visible { outline: none; }
-.connector-row:focus-visible .rung-name { outline: 1px solid var(--rung-color); outline-offset: 5px; }
-.connector-row:is(:hover,:focus-visible,[aria-current]) { z-index: 3; }
-.connector-row:is(:hover,:focus-visible,[aria-current]) .rung-name {
+.connector-row:focus-visible:where(:not([data-input="pointer"] *)) .rung-name { outline: 1px solid var(--rung-color); outline-offset: 5px; }
+.connector-row:is(:hover,:focus-visible:where(:not([data-input="pointer"] *)),[aria-current]) { z-index: 3; }
+.connector-row:is(:hover,:focus-visible:where(:not([data-input="pointer"] *)),[aria-current]) .rung-name {
   opacity: 1; color: color-mix(in srgb, var(--rung-color) 18%, white);
   transform: rotate(calc(var(--label-slope) - var(--slope)));
   transition: color .25s;
   text-shadow: 0 1px .23em #000, 0 0 .52em var(--rung-color), 0 0 1.4em var(--rung-color);
 }
-.connector-row:is(:hover,:focus-visible,[aria-current]) .bridge::before {
+.connector-row:is(:hover,:focus-visible:where(:not([data-input="pointer"] *)),[aria-current]) .bridge::before {
   content: ''; grid-area: 1/1; position: absolute; width: 100%; height: 2.1cqw;
   background: linear-gradient(90deg, var(--rung-color), transparent 35% 65%, var(--rung-color));
   box-shadow: inset 0 1px var(--rung-color), inset 0 -1px var(--rung-color), 0 0 1.8cqw var(--rung-color);
@@ -64,7 +64,7 @@ body { --dna-top: 46%; --dna-turn: 32deg; }
 .dna-loci .connector-row[data-related] .rung-name {
   opacity: 1; pointer-events: auto; font-size: clamp(11px, 1.38cqw, 16px);
 }
-.dna-loci .connector-row[data-related]:not([aria-current],:focus-visible,:hover) .rung-name {
+.dna-loci .connector-row[data-related]:not([aria-current],:focus-visible:where(:not([data-input="pointer"] *)),:hover) .rung-name {
   color: color-mix(in srgb, var(--rung-color) calc(61% - 60% * var(--pulse)), white);
   transform: rotate(calc(var(--label-slope) - var(--slope)))
     perspective(380px) rotateY(clamp(-.48rad, var(--label-yaw), .48rad));
@@ -77,4 +77,4 @@ body { --dna-top: 46%; --dna-turn: 32deg; }
   font-size: clamp(12px, 1.56cqw, 20px); font-weight: 660; color: white;
 }
 .dna-loci .connector-row[aria-current] { z-index: 4; }
-.dna-loci .connector-row:not([aria-current]):is(:focus-visible,:hover) .bridge::before { opacity: .25; }
+.dna-loci .connector-row:not([aria-current]):is(:focus-visible:where(:not([data-input="pointer"] *)),:hover) .bridge::before { opacity: .25; }

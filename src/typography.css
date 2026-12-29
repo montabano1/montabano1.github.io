@@ -28,3 +28,5 @@
 }
 ::selection { background: #ff6936; color: #0a0a0b; }
 :focus-visible { outline: 2px solid #ff996b; outline-offset: 5px; }
+/* After a tap or click, focus moved by script is not keyboard focus (see inputModality.ts). */
+html[data-input="pointer"] :focus-visible:not(input, textarea, select) { outline: none; }

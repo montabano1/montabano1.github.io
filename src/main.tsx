@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { initAnalytics } from './analytics'
+import './inputModality'
 import './styles.css'
 
 initAnalytics()
